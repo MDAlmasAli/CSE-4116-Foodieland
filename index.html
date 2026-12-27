@@ -1,24 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Foodieland | Simple and tasty recipes</title>
+  <meta name="description" content="Rannaghor: easy Bangladeshi home recipes, from kacchi biryani to shorshe ilish.">
+  <title>Rannaghor | Deshi recipes for every kitchen</title>
   <link href="vendor/fonts/fonts.css" rel="stylesheet">
   <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
   <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.setAttribute("data-bs-theme", localStorage.getItem("theme") || "light");
+  </script>
 </head>
 <body>
 
   <!-- Navbar -->
-  <header class="site-header">
+  <header class="site-header sticky-top">
     <nav class="navbar navbar-expand-lg">
       <div class="container">
-        <a class="navbar-brand logo" href="#">Foodieland<span>.</span></a>
-        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-          <i class="bi bi-list fs-1"></i>
-        </button>
+        <a class="navbar-brand logo" href="#">Rannaghor<span>.</span></a>
+        <div class="d-flex align-items-center gap-2 order-lg-last">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch dark mode"><i class="bi bi-moon-stars-fill"></i></button>
+          <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-list fs-1"></i>
+          </button>
+        </div>
         <div class="collapse navbar-collapse" id="mainNav">
           <ul class="navbar-nav mx-auto gap-lg-5">
             <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
@@ -27,9 +34,9 @@
             <li class="nav-item"><a class="nav-link" href="#newsletter">Contact</a></li>
             <li class="nav-item"><a class="nav-link" href="#about">About us</a></li>
           </ul>
-          <div class="social d-flex gap-4 py-3 py-lg-0">
+          <div class="social d-flex gap-4 py-3 py-lg-0 me-lg-4">
             <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-            <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
             <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
           </div>
         </div>
@@ -44,34 +51,35 @@
       <div class="container position-relative">
         <span class="hero-peek hero-peek-left d-none d-xl-block"></span>
         <span class="hero-peek hero-peek-right d-none d-xl-block"></span>
-        <div class="hero-card row g-0">
+        <div class="hero-card row g-0 reveal">
           <div class="col-lg hero-text d-flex flex-column">
-            <span class="pill-white">📜 Hot Recipes</span>
-            <h1>Spicy delicious chicken wings</h1>
-            <p class="text-muted-dark">Lorem ipsum dolor sit amet, consectetuipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqut enim ad minim</p>
+            <span class="pill-white">🔥 Recipe of the week</span>
+            <h1>Old Dhaka style kacchi biryani</h1>
+            <p class="text-muted-dark">Tender mutton, aromatic rice and slow dum cooking, the way it is made for every biyebari. We break it into simple steps so you can make it at home.</p>
             <div class="d-flex flex-wrap gap-3">
-              <span class="pill-tag"><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span>
-              <span class="pill-tag"><i class="ic-fork"></i> Chicken</span>
+              <span class="pill-tag"><i class="bi bi-stopwatch-fill"></i> 2 Hours</span>
+              <span class="pill-tag"><i class="ic-fork"></i> Rice</span>
+              <span class="pill-tag"><i class="bi bi-people-fill"></i> Serves 6</span>
             </div>
             <div class="hero-footer d-flex flex-wrap align-items-center justify-content-between gap-4 mt-auto">
               <div class="author d-flex align-items-center gap-3">
-                <img src="assets/img/author.jpg" alt="Kathryn Murphy">
+                <span class="author-avatar">RA</span>
                 <div>
-                  <strong>Kathryn Murphy</strong>
-                  <small>12 November 2021</small>
+                  <strong>Chef Rafiq Ahmed</strong>
+                  <small>20 December 2026</small>
                 </div>
               </div>
               <a href="#recipes" class="btn btn-dark-pill">View Recipes <i class="bi bi-play-circle-fill ms-2"></i></a>
             </div>
           </div>
           <div class="col-lg hero-media">
-            <img src="assets/img/hero.jpg" alt="Grilled chicken wings with tomato sauce" class="hero-img">
+            <img src="https://images.pexels.com/photos/7394819/pexels-photo-7394819.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Kacchi biryani served in a clay pot" class="hero-img">
             <div class="badge-round" aria-hidden="true">
               <svg viewBox="0 0 100 100">
                 <defs><path id="circlePath" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
-                <text><textPath href="#circlePath" textLength="228" lengthAdjust="spacing">HANDPICKED RECIPES • HANDPICKED RECIPES •</textPath></text>
+                <text><textPath href="#circlePath" textLength="228" lengthAdjust="spacing">HOME COOKED • DESHI FLAVOURS •</textPath></text>
               </svg>
-              <span class="badge-center">👍</span>
+              <span class="badge-center">🍛</span>
             </div>
           </div>
         </div>
@@ -82,85 +90,97 @@
     <section class="section categories">
       <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
-          <h2 class="section-title mb-0">Categories</h2>
-          <a href="#" class="btn btn-light-blue">View All Categories</a>
+          <h2 class="section-title mb-0 reveal">Categories</h2>
+          <button type="button" class="btn btn-light-tint" data-filter="">View All Categories</button>
         </div>
         <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-6 g-4">
-          <div class="col"><a href="#" class="cat-card cat-breakfast"><img src="assets/img/cat-breakfast.png" alt=""><span>Breakfast</span></a></div>
-          <div class="col"><a href="#" class="cat-card cat-healthy"><img src="assets/img/cat-healthy.png" alt=""><span>Healthy</span></a></div>
-          <div class="col"><a href="#" class="cat-card cat-meat"><img src="assets/img/cat-meat.png" alt=""><span>Meat</span></a></div>
-          <div class="col"><a href="#" class="cat-card cat-dessert"><img src="assets/img/cat-dessert.png" alt=""><span>Desert</span></a></div>
-          <div class="col"><a href="#" class="cat-card cat-lunch"><img src="assets/img/cat-lunch.png" alt=""><span>Lunch</span></a></div>
-          <div class="col"><a href="#" class="cat-card cat-chocolate"><img src="assets/img/cat-chocolate.png" alt=""><span>Chocolate</span></a></div>
+          <div class="col"><button type="button" class="cat-card cat-breakfast" data-filter="breakfast"><span class="cat-emoji" aria-hidden="true">🍳</span><span class="cat-name">Breakfast</span></button></div>
+          <div class="col"><button type="button" class="cat-card cat-bhorta" data-filter="bhorta"><span class="cat-emoji" aria-hidden="true">🌶️</span><span class="cat-name">Bhorta</span></button></div>
+          <div class="col"><button type="button" class="cat-card cat-meat" data-filter="meat"><span class="cat-emoji" aria-hidden="true">🍖</span><span class="cat-name">Meat</span></button></div>
+          <div class="col"><button type="button" class="cat-card cat-fish" data-filter="fish"><span class="cat-emoji" aria-hidden="true">🐟</span><span class="cat-name">Fish</span></button></div>
+          <div class="col"><button type="button" class="cat-card cat-mishti" data-filter="mishti"><span class="cat-emoji" aria-hidden="true">🍮</span><span class="cat-name">Mishti</span></button></div>
+          <div class="col"><button type="button" class="cat-card cat-street" data-filter="street food"><span class="cat-emoji" aria-hidden="true">🥟</span><span class="cat-name">Street food</span></button></div>
         </div>
       </div>
     </section>
 
-    <!-- Simple and tasty recipes -->
+    <!-- Recipes with search -->
     <section class="section" id="recipes">
       <div class="container">
-        <div class="section-head text-center mx-auto">
-          <h2 class="section-title">Simple and tasty recipes</h2>
-          <p class="text-muted-dark">Lorem ipsum dolor sit amet, consectetuipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqut enim ad minim</p>
+        <div class="section-head text-center mx-auto reveal">
+          <h2 class="section-title">Simple and tasty deshi recipes</h2>
+          <p class="text-muted-dark">From weeknight dal bhat to Eid special polao. Every recipe is tested in a home kitchen with ingredients you can find at your local bazaar.</p>
+          <form class="search-box mx-auto" role="search" onsubmit="event.preventDefault();">
+            <i class="bi bi-search"></i>
+            <input type="search" id="recipeSearch" class="form-control" placeholder="Search a recipe, e.g. ilish, polao, beef" aria-label="Search recipes">
+          </form>
+          <p class="filter-status" id="filterStatus" aria-live="polite"></p>
         </div>
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 g-xl-5">
-          <div class="col">
-            <article class="recipe-card">
-              <div class="recipe-img"><img src="assets/img/recipe1.jpg" alt="Wagyu beef cheese burger"><button class="like liked" aria-label="Like"><i class="bi bi-heart-fill"></i></button></div>
-              <h3>Big and juicy wagyu beef cheese burger</h3>
-              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Snack</span></div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 g-xl-5 recipe-grid">
+          <div class="col recipe-item" data-search="shorshe ilish with steamed rice fish">
+            <article class="recipe-card reveal">
+              <div class="recipe-img"><img src="https://images.pexels.com/photos/10294656/pexels-photo-10294656.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hilsa fish in mustard sauce with rice" loading="lazy"><button class="like liked" aria-label="Save recipe"><i class="bi bi-heart-fill"></i></button></div>
+              <h3>Shorshe Ilish with Steamed Rice</h3>
+              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 40 Minutes</span><span><i class="ic-fork"></i> Fish</span></div>
             </article>
           </div>
-          <div class="col">
-            <article class="recipe-card">
-              <div class="recipe-img"><img src="assets/img/recipe2.jpg" alt="Roasted salmon"><button class="like" aria-label="Like"><i class="bi bi-heart-fill"></i></button></div>
-              <h3>Fresh Lime Roasted Salmon with Ginger Sauce</h3>
-              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Fish</span></div>
+          <div class="col recipe-item" data-search="old dhaka beef kala bhuna meat">
+            <article class="recipe-card reveal">
+              <div class="recipe-img"><img src="https://images.pexels.com/photos/41359283/pexels-photo-41359283.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dark beef bhuna with rice on clay plates" loading="lazy"><button class="like" aria-label="Save recipe"><i class="bi bi-heart-fill"></i></button></div>
+              <h3>Old Dhaka Beef Kala Bhuna</h3>
+              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 90 Minutes</span><span><i class="ic-fork"></i> Meat</span></div>
             </article>
           </div>
-          <div class="col">
-            <article class="recipe-card">
-              <div class="recipe-img"><img src="assets/img/recipe3.jpg" alt="Oatmeal pancake stack"><button class="like" aria-label="Like"><i class="bi bi-heart-fill"></i></button></div>
-              <h3>Strawberry Oatmeal Pancake With Honey Syrup</h3>
-              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Cake</span></div>
+          <div class="col recipe-item" data-search="rui macher jhol with lemon fish">
+            <article class="recipe-card reveal">
+              <div class="recipe-img"><img src="https://images.pexels.com/photos/8084934/pexels-photo-8084934.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Rui fish curry with rice and lime" loading="lazy"><button class="like" aria-label="Save recipe"><i class="bi bi-heart-fill"></i></button></div>
+              <h3>Rui Macher Jhol with Lemon</h3>
+              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 35 Minutes</span><span><i class="ic-fork"></i> Fish</span></div>
             </article>
           </div>
-          <div class="col">
-            <article class="recipe-card">
-              <div class="recipe-img"><img src="assets/img/recipe4.jpg" alt="Mixed salad bowl"><button class="like liked" aria-label="Like"><i class="bi bi-heart-fill"></i></button></div>
-              <h3>Fresh and healthy mixed mayonaise salad</h3>
-              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Healthy</span></div>
+          <div class="col recipe-item" data-search="biyebari style morog polao rice">
+            <article class="recipe-card reveal">
+              <div class="recipe-img"><img src="https://images.pexels.com/photos/9738983/pexels-photo-9738983.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Chicken polao with lemon and tomato" loading="lazy"><button class="like liked" aria-label="Save recipe"><i class="bi bi-heart-fill"></i></button></div>
+              <h3>Biyebari Style Morog Polao</h3>
+              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 60 Minutes</span><span><i class="ic-fork"></i> Rice</span></div>
             </article>
           </div>
-          <div class="col">
-            <article class="recipe-card">
-              <div class="recipe-img"><img src="assets/img/recipe5.jpg" alt="Chicken meatballs"><button class="like" aria-label="Like"><i class="bi bi-heart-fill"></i></button></div>
-              <h3>Chicken Meatball with Creamy Cheese Inside</h3>
-              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Meat</span></div>
+          <div class="col recipe-item" data-search="bhorta bhat with fish fry bhorta">
+            <article class="recipe-card reveal">
+              <div class="recipe-img"><img src="https://images.pexels.com/photos/32493925/pexels-photo-32493925.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Rice, fish fry, omelet and bhorta in a clay dish" loading="lazy"><button class="like" aria-label="Save recipe"><i class="bi bi-heart-fill"></i></button></div>
+              <h3>Bhorta Bhat with Fish Fry</h3>
+              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Bhorta</span></div>
             </article>
           </div>
-          <div class="col">
-            <a href="#" class="ad-card"><img src="assets/img/ad.jpg" alt="Don't forget to eat healthy food"></a>
+          <div class="col recipe-item ad-item">
+            <a href="#newsletter" class="ad-card reveal">
+              <img src="https://images.pexels.com/photos/38816975/pexels-photo-38816975.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Bengali feast on a banana leaf" loading="lazy">
+              <div class="ad-overlay">
+                <span class="ad-tag">Pohela Boishakh</span>
+                <h3>Panta Ilish week is coming</h3>
+                <p>Get the full festive menu in your inbox</p>
+              </div>
+            </a>
           </div>
-          <div class="col">
-            <article class="recipe-card">
-              <div class="recipe-img"><img src="assets/img/recipe6.jpg" alt="Pancake with orange and blueberry"><button class="like liked" aria-label="Like"><i class="bi bi-heart-fill"></i></button></div>
-              <h3>Fruity Pancake with Orange &amp; Blueberry</h3>
-              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Sweet</span></div>
+          <div class="col recipe-item" data-search="dim polao for lazy fridays rice">
+            <article class="recipe-card reveal">
+              <div class="recipe-img"><img src="https://images.pexels.com/photos/31537385/pexels-photo-31537385.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Polao with boiled egg" loading="lazy"><button class="like liked" aria-label="Save recipe"><i class="bi bi-heart-fill"></i></button></div>
+              <h3>Dim Polao for Lazy Fridays</h3>
+              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 45 Minutes</span><span><i class="ic-fork"></i> Rice</span></div>
             </article>
           </div>
-          <div class="col">
-            <article class="recipe-card">
-              <div class="recipe-img"><img src="assets/img/recipe7.jpg" alt="Chicken and rice"><button class="like" aria-label="Like"><i class="bi bi-heart-fill"></i></button></div>
-              <h3>The Best Easy One Pot Chicken and Rice</h3>
-              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Snack</span></div>
+          <div class="col recipe-item" data-search="puran dhaka chicken tehari rice">
+            <article class="recipe-card reveal">
+              <div class="recipe-img"><img src="https://images.pexels.com/photos/5410401/pexels-photo-5410401.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Tehari in a cooking pan with cashews" loading="lazy"><button class="like" aria-label="Save recipe"><i class="bi bi-heart-fill"></i></button></div>
+              <h3>Puran Dhaka Chicken Tehari</h3>
+              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 50 Minutes</span><span><i class="ic-fork"></i> Rice</span></div>
             </article>
           </div>
-          <div class="col">
-            <article class="recipe-card">
-              <div class="recipe-img"><img src="assets/img/recipe8.jpg" alt="Chicken and bacon pasta"><button class="like" aria-label="Like"><i class="bi bi-heart-fill"></i></button></div>
-              <h3>The Creamiest Creamy Chicken and Bacon Pasta</h3>
-              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Noodles</span></div>
+          <div class="col recipe-item" data-search="sylheti mutton akhni meat">
+            <article class="recipe-card reveal">
+              <div class="recipe-img"><img src="https://images.pexels.com/photos/5695615/pexels-photo-5695615.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Mutton akhni with lime and spices" loading="lazy"><button class="like" aria-label="Save recipe"><i class="bi bi-heart-fill"></i></button></div>
+              <h3>Sylheti Mutton Akhni</h3>
+              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 70 Minutes</span><span><i class="ic-fork"></i> Meat</span></div>
             </article>
           </div>
         </div>
@@ -171,13 +191,21 @@
     <section class="section chef" id="about">
       <div class="container">
         <div class="row align-items-center g-5">
-          <div class="col-lg-6">
-            <h2 class="section-title">Everyone can became chef on their own kitchen</h2>
-            <p class="text-muted-dark mb-5">Lorem ipsum dolor sit amet, consectetuipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqut enim ad minim</p>
-            <a href="#" class="btn btn-dark-pill">Learn More</a>
+          <div class="col-lg-6 reveal">
+            <h2 class="section-title">Cook like Ammu, right in your own kitchen</h2>
+            <p class="text-muted-dark mb-4">Rannaghor started with handwritten recipe notes from our mothers and grandmothers. We turned them into clear steps with exact measurements, so first-time cooks and hostel students can make real ghorer khabar.</p>
+            <ul class="chef-points list-unstyled mb-5">
+              <li><i class="bi bi-check-circle-fill"></i> Measurements in cups and grams</li>
+              <li><i class="bi bi-check-circle-fill"></i> Ingredients from any local bazaar</li>
+              <li><i class="bi bi-check-circle-fill"></i> Tips for gas, rice cooker and clay stove</li>
+            </ul>
+            <a href="#more" class="btn btn-dark-pill">Learn More</a>
           </div>
-          <div class="col-lg-6">
-            <img src="assets/img/chef.jpg" alt="Smiling chef holding a salad" class="img-fluid w-100">
+          <div class="col-lg-6 reveal">
+            <div class="chef-img">
+              <img src="https://images.pexels.com/photos/41348097/pexels-photo-41348097.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Traditional cooking on a clay stove" loading="lazy">
+              <span class="chef-sticker">🌶️ 100+ recipes</span>
+            </div>
           </div>
         </div>
       </div>
@@ -186,49 +214,49 @@
     <!-- Instagram -->
     <section class="section instagram">
       <div class="container">
-        <div class="section-head text-center mx-auto">
-          <h2 class="section-title">Check out foodieland on instagram</h2>
-          <p class="text-muted-dark">Lorem ipsum dolor sit amet, consectetuipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqut enim ad minim</p>
+        <div class="section-head text-center mx-auto reveal">
+          <h2 class="section-title">Check out Rannaghor on Instagram</h2>
+          <p class="text-muted-dark">Bazaar trips, street food finds and what we are cooking this week. Tag us with #rannaghor to get featured.</p>
         </div>
         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
           <div class="col">
-            <div class="insta-post">
-              <div class="insta-top"><span class="avatar">F</span><div><strong>Foodieland. <i class="bi bi-patch-check-fill"></i></strong><small>Tokyo, Japan</small></div><i class="bi bi-three-dots ms-auto"></i></div>
-              <img src="assets/img/insta1.jpg" alt="Fresh green salad">
+            <div class="insta-post reveal">
+              <div class="insta-top"><span class="avatar">R</span><div><strong>rannaghor.bd <i class="bi bi-patch-check-fill"></i></strong><small>Sylhet, Bangladesh</small></div><i class="bi bi-three-dots ms-auto"></i></div>
+              <img src="https://images.pexels.com/photos/32420280/pexels-photo-32420280.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Fresh vegetables at a local market" loading="lazy">
               <div class="insta-actions"><i class="bi bi-heart"></i><i class="bi bi-chat"></i><i class="bi bi-send"></i><i class="bi bi-bookmark ms-auto"></i></div>
-              <p class="insta-likes">Liked by <strong>craig_love</strong> and <strong>44,686</strong></p>
-              <p class="insta-caption"><strong>Foodieland.</strong> The vegetables dishes need to have certain vitamin for those people</p>
-              <small class="insta-date">September 19</small>
+              <p class="insta-likes">Liked by <strong>sylheti_foodie</strong> and <strong>12,480 others</strong></p>
+              <p class="insta-caption"><strong>rannaghor.bd</strong> Morning bazaar run for the freshest sobji. What do you buy first?</p>
+              <small class="insta-date">December 2026</small>
             </div>
           </div>
           <div class="col">
-            <div class="insta-post">
-              <div class="insta-top"><span class="avatar">F</span><div><strong>Foodieland. <i class="bi bi-patch-check-fill"></i></strong><small>Tokyo, Japan</small></div><i class="bi bi-three-dots ms-auto"></i></div>
-              <img src="assets/img/insta2.jpg" alt="Pancakes with strawberries">
+            <div class="insta-post reveal">
+              <div class="insta-top"><span class="avatar">R</span><div><strong>rannaghor.bd <i class="bi bi-patch-check-fill"></i></strong><small>Sylhet, Bangladesh</small></div><i class="bi bi-three-dots ms-auto"></i></div>
+              <img src="https://images.pexels.com/photos/41325964/pexels-photo-41325964.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Street vendor making sweets at night" loading="lazy">
               <div class="insta-actions"><i class="bi bi-heart"></i><i class="bi bi-chat"></i><i class="bi bi-send"></i><i class="bi bi-bookmark ms-auto"></i></div>
-              <p class="insta-likes">Liked by <strong>craig_love</strong> and <strong>44,686</strong></p>
-              <p class="insta-caption"><strong>Foodieland.</strong> Sweet food can bring someone into happiness as long as they don't eat to much</p>
-              <small class="insta-date">September 19</small>
+              <p class="insta-likes">Liked by <strong>sylheti_foodie</strong> and <strong>12,480 others</strong></p>
+              <p class="insta-caption"><strong>rannaghor.bd</strong> Night market mishti makers never miss. Which one is your favourite?</p>
+              <small class="insta-date">December 2026</small>
             </div>
           </div>
           <div class="col">
-            <div class="insta-post">
-              <div class="insta-top"><span class="avatar">F</span><div><strong>Foodieland. <i class="bi bi-patch-check-fill"></i></strong><small>Tokyo, Japan</small></div><i class="bi bi-three-dots ms-auto"></i></div>
-              <img src="assets/img/insta3.jpg" alt="Onion and spices on a board">
+            <div class="insta-post reveal">
+              <div class="insta-top"><span class="avatar">R</span><div><strong>rannaghor.bd <i class="bi bi-patch-check-fill"></i></strong><small>Sylhet, Bangladesh</small></div><i class="bi bi-three-dots ms-auto"></i></div>
+              <img src="https://images.pexels.com/photos/36541750/pexels-photo-36541750.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Street vendors serving food in Dhaka" loading="lazy">
               <div class="insta-actions"><i class="bi bi-heart"></i><i class="bi bi-chat"></i><i class="bi bi-send"></i><i class="bi bi-bookmark ms-auto"></i></div>
-              <p class="insta-likes">Liked by <strong>craig_love</strong> and <strong>44,686</strong></p>
-              <p class="insta-caption"><strong>Foodieland.</strong> What are you doing before start cooking? prepare the tools or ingredients?</p>
-              <small class="insta-date">September 19</small>
+              <p class="insta-likes">Liked by <strong>sylheti_foodie</strong> and <strong>12,480 others</strong></p>
+              <p class="insta-caption"><strong>rannaghor.bd</strong> Bikel er nasta: puri, singara and a cup of cha.</p>
+              <small class="insta-date">December 2026</small>
             </div>
           </div>
           <div class="col">
-            <div class="insta-post">
-              <div class="insta-top"><span class="avatar">F</span><div><strong>Foodieland. <i class="bi bi-patch-check-fill"></i></strong><small>Tokyo, Japan</small></div><i class="bi bi-three-dots ms-auto"></i></div>
-              <img src="assets/img/insta4.jpg" alt="Grilled steak with potatoes">
+            <div class="insta-post reveal">
+              <div class="insta-top"><span class="avatar">R</span><div><strong>rannaghor.bd <i class="bi bi-patch-check-fill"></i></strong><small>Sylhet, Bangladesh</small></div><i class="bi bi-three-dots ms-auto"></i></div>
+              <img src="https://images.pexels.com/photos/39005590/pexels-photo-39005590.jpeg?auto=compress&cs=tinysrgb&w=500" alt="A plated Bangladeshi meal" loading="lazy">
               <div class="insta-actions"><i class="bi bi-heart"></i><i class="bi bi-chat"></i><i class="bi bi-send"></i><i class="bi bi-bookmark ms-auto"></i></div>
-              <p class="insta-likes">Liked by <strong>craig_love</strong> and <strong>44,686</strong></p>
-              <p class="insta-caption"><strong>Foodieland.</strong> Steak never be wrong, it's suitable for you who want romantic dinner</p>
-              <small class="insta-date">September 19</small>
+              <p class="insta-likes">Liked by <strong>sylheti_foodie</strong> and <strong>12,480 others</strong></p>
+              <p class="insta-caption"><strong>rannaghor.bd</strong> Sunday lunch, served the Rannaghor way.</p>
+              <small class="insta-date">December 2026</small>
             </div>
           </div>
         </div>
@@ -242,34 +270,84 @@
     <section class="section" id="more">
       <div class="container">
         <div class="row align-items-center g-4 mb-5">
-          <div class="col-lg-6"><h2 class="section-title mb-0">Try this delicious recipe to made your day</h2></div>
-          <div class="col-lg-6"><p class="text-muted-dark mb-0">Lorem ipsum dolor sit amet, consectetuipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqut enim ad minim</p></div>
+          <div class="col-lg-6 reveal"><h2 class="section-title mb-0">Try these favourites to make your day</h2></div>
+          <div class="col-lg-6 reveal"><p class="text-muted-dark mb-0">Iftar snacks, mishti and Sylheti specials that our readers cook again and again. Save the ones you like with the heart button.</p></div>
         </div>
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-          <div class="col"><article class="mini-card"><div class="recipe-img"><img src="assets/img/more1.jpg" alt="Tropical fruit salad"><button class="like liked" aria-label="Like"><i class="bi bi-heart-fill"></i></button></div><h3>Mayonaise Salad with Mixed of Tropical Fruit</h3><div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Healthy</span></div></article></div>
-          <div class="col"><article class="mini-card"><div class="recipe-img"><img src="assets/img/more2.jpg" alt="Steak with fries"><button class="like" aria-label="Like"><i class="bi bi-heart-fill"></i></button></div><h3>Big and juicy wagyu beef cheese burger</h3><div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Western</span></div></article></div>
-          <div class="col"><article class="mini-card"><div class="recipe-img"><img src="assets/img/more3.jpg" alt="Fried rice with egg"><button class="like liked" aria-label="Like"><i class="bi bi-heart-fill"></i></button></div><h3>Healthy fried japanese fried rice with asparagus</h3><div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Healthy</span></div></article></div>
-          <div class="col"><article class="mini-card"><div class="recipe-img"><img src="assets/img/more4.jpg" alt="Vegetarian taco"><button class="like" aria-label="Like"><i class="bi bi-heart-fill"></i></button></div><h3>Cauliflower Walnut Vegetarian Taco Meat</h3><div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Eastern</span></div></article></div>
-          <div class="col"><article class="mini-card"><div class="recipe-img"><img src="assets/img/more5.jpg" alt="Rainbow chicken salad"><button class="like liked" aria-label="Like"><i class="bi bi-heart-fill"></i></button></div><h3>Rainbow Chicken Salad with Almond Honey Mustard Dressing</h3><div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Healthy</span></div></article></div>
-          <div class="col"><article class="mini-card"><div class="recipe-img"><img src="assets/img/more6.jpg" alt="Barbeque sandwiches"><button class="like" aria-label="Like"><i class="bi bi-heart-fill"></i></button></div><h3>Barbeque spicy sandwiches with extra egg</h3><div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Snack</span></div></article></div>
-          <div class="col"><article class="mini-card"><div class="recipe-img"><img src="assets/img/more7.jpg" alt="Vegan lettuce wraps"><button class="like" aria-label="Like"><i class="bi bi-heart-fill"></i></button></div><h3>Firecracker Vegan Lettuce Wraps Seafood</h3><div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Seafood</span></div></article></div>
-          <div class="col"><article class="mini-card"><div class="recipe-img"><img src="assets/img/more8.jpg" alt="Chicken soup ramen"><button class="like liked" aria-label="Like"><i class="bi bi-heart-fill"></i></button></div><h3>Chicken Soup Ramen with mushroom topping</h3><div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Japanese</span></div></article></div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 recipe-grid">
+          <div class="col recipe-item" data-search="rosogolla, chomchom and sandesh mishti">
+            <article class="mini-card reveal">
+              <div class="recipe-img"><img src="https://images.pexels.com/photos/37063624/pexels-photo-37063624.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Bangladeshi sweets in a red box" loading="lazy"><button class="like liked" aria-label="Save recipe"><i class="bi bi-heart-fill"></i></button></div>
+              <h3>Rosogolla, Chomchom and Sandesh</h3>
+              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Mishti</span></div>
+            </article>
+          </div>
+          <div class="col recipe-item" data-search="iftar platter: piyaju, beguni, chop street food">
+            <article class="mini-card reveal">
+              <div class="recipe-img"><img src="https://images.pexels.com/photos/36468309/pexels-photo-36468309.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Street food fritters and kebabs" loading="lazy"><button class="like" aria-label="Save recipe"><i class="bi bi-heart-fill"></i></button></div>
+              <h3>Iftar Platter: Piyaju, Beguni, Chop</h3>
+              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Street food</span></div>
+            </article>
+          </div>
+          <div class="col recipe-item" data-search="shami kabab for weekend guests meat">
+            <article class="mini-card reveal">
+              <div class="recipe-img"><img src="https://images.pexels.com/photos/36468314/pexels-photo-36468314.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Kabab skewers and patties" loading="lazy"><button class="like liked" aria-label="Save recipe"><i class="bi bi-heart-fill"></i></button></div>
+              <h3>Shami Kabab for Weekend Guests</h3>
+              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Meat</span></div>
+            </article>
+          </div>
+          <div class="col recipe-item" data-search="crispy aloo puri for breakfast breakfast">
+            <article class="mini-card reveal">
+              <div class="recipe-img"><img src="https://images.pexels.com/photos/36541732/pexels-photo-36541732.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Puri and snacks frying at a stall" loading="lazy"><button class="like" aria-label="Save recipe"><i class="bi bi-heart-fill"></i></button></div>
+              <h3>Crispy Aloo Puri for Breakfast</h3>
+              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Breakfast</span></div>
+            </article>
+          </div>
+          <div class="col recipe-item" data-search="sylheti shatkora beef curry meat">
+            <article class="mini-card reveal">
+              <div class="recipe-img"><img src="https://images.pexels.com/photos/9609869/pexels-photo-9609869.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Beef curry with rice in a steel bowl" loading="lazy"><button class="like liked" aria-label="Save recipe"><i class="bi bi-heart-fill"></i></button></div>
+              <h3>Sylheti Shatkora Beef Curry</h3>
+              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Meat</span></div>
+            </article>
+          </div>
+          <div class="col recipe-item" data-search="charcoal grill chicken with naan street food">
+            <article class="mini-card reveal">
+              <div class="recipe-img"><img src="https://images.pexels.com/photos/36552991/pexels-photo-36552991.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Grilled chicken at a market stall" loading="lazy"><button class="like" aria-label="Save recipe"><i class="bi bi-heart-fill"></i></button></div>
+              <h3>Charcoal Grill Chicken with Naan</h3>
+              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Street food</span></div>
+            </article>
+          </div>
+          <div class="col recipe-item" data-search="dal bhat with crispy macher fry fish">
+            <article class="mini-card reveal">
+              <div class="recipe-img"><img src="https://images.pexels.com/photos/8743498/pexels-photo-8743498.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Rice with fried fish and lime" loading="lazy"><button class="like" aria-label="Save recipe"><i class="bi bi-heart-fill"></i></button></div>
+              <h3>Dal Bhat with Crispy Macher Fry</h3>
+              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Fish</span></div>
+            </article>
+          </div>
+          <div class="col recipe-item" data-search="vegetable khichuri for rainy days rice">
+            <article class="mini-card reveal">
+              <div class="recipe-img"><img src="https://images.pexels.com/photos/12669168/pexels-photo-12669168.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Khichuri with peas and cashews in a black pot" loading="lazy"><button class="like liked" aria-label="Save recipe"><i class="bi bi-heart-fill"></i></button></div>
+              <h3>Vegetable Khichuri for Rainy Days</h3>
+              <div class="meta"><span><i class="bi bi-stopwatch-fill"></i> 30 Minutes</span><span><i class="ic-fork"></i> Rice</span></div>
+            </article>
+          </div>
         </div>
+        <p class="no-result text-center text-muted-dark d-none" id="noResult">No recipe found. Try another word, like "fish" or "rice".</p>
       </div>
     </section>
 
     <!-- Newsletter -->
     <section class="section pt-0" id="newsletter">
       <div class="container">
-        <div class="newsletter text-center">
-          <h2 class="section-title">Deliciousness to your inbox</h2>
-          <p class="text-muted-dark">Lorem ipsum dolor sit amet, consectetuipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqut enim ad minim</p>
-          <form class="subscribe-form d-flex mx-auto" onsubmit="event.preventDefault(); this.reset();">
-            <input type="email" class="form-control" placeholder="Your email address..." aria-label="Email address" required>
+        <div class="newsletter text-center reveal">
+          <h2 class="section-title">Deshi recipes in your inbox</h2>
+          <p class="text-muted-dark">One new recipe every Friday, plus a shopping list for the bazaar. No spam, unsubscribe anytime.</p>
+          <form class="subscribe-form d-flex mx-auto" id="subscribeForm" novalidate>
+            <input type="email" class="form-control" id="subscribeEmail" placeholder="Your email address..." aria-label="Email address" required>
             <button type="submit" class="btn btn-dark-pill">Subscribe</button>
           </form>
-          <img src="assets/img/news-left.png" alt="" class="news-deco news-left d-none d-md-block">
-          <img src="assets/img/news-right.png" alt="" class="news-deco news-right d-none d-md-block">
+          <p class="subscribe-msg" id="subscribeMsg" aria-live="polite"></p>
+          <img src="https://images.pexels.com/photos/8846746/pexels-photo-8846746.jpeg?auto=compress&cs=tinysrgb&w=400" alt="" class="news-deco news-left d-none d-md-block" loading="lazy">
+          <img src="https://images.pexels.com/photos/36539855/pexels-photo-36539855.jpeg?auto=compress&cs=tinysrgb&w=400" alt="" class="news-deco news-right d-none d-md-block" loading="lazy">
         </div>
       </div>
     </section>
@@ -281,8 +359,8 @@
     <div class="container">
       <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4 pb-5">
         <div>
-          <a class="logo fs-4" href="#">Foodieland<span>.</span></a>
-          <p class="text-muted-dark small mt-2 mb-0">Lorem ipsum dolor sit amet, consectetuipisicing elit,</p>
+          <a class="logo fs-4" href="#">Rannaghor<span>.</span></a>
+          <p class="text-muted-dark small mt-2 mb-0">Ghorer ranna, sohoj recipe. Made in Sylhet.</p>
         </div>
         <ul class="footer-links list-unstyled d-flex flex-wrap gap-4 gap-lg-5 mb-0">
           <li><a href="#recipes">Recipes</a></li>
@@ -292,15 +370,17 @@
         </ul>
       </div>
       <div class="footer-bottom d-flex flex-column flex-md-row align-items-center py-4 gap-3">
-        <p class="mb-0 mx-md-auto text-muted-dark">© 2020 Flowbase. Powered by <a href="#" class="text-orange">Webflow</a></p>
+        <p class="mb-0 mx-md-auto text-muted-dark">© 2026 Rannaghor. Built by <span class="text-accent">Md. Almas Ali</span> · Photos from Pexels</p>
         <div class="social d-flex gap-4">
           <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-          <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
           <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
         </div>
       </div>
     </div>
   </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 
   <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
